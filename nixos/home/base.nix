@@ -28,6 +28,7 @@ in {
   # However, some things are nix specific, we want those still
   home.file.".config/shell/nix-extra-env".text = ''
     export PKG_CONFIG_PATH="/etc/profiles/per-user/${config.home.username}/lib/pkgconfig";
+    export JAVA_HOME="${pkgs.jdk21}";
   '';
 
   # We still use nixos for the packages we install for reproducibility
@@ -98,6 +99,10 @@ in {
     qemu
     nasm
     asm-lsp
+
+    # Java (Battlecode needs 21)
+    jdk21
+    (gradle.override { java = jdk21; })
 
     # LaTeX
     texliveFull
