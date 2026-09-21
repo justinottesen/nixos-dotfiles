@@ -65,6 +65,7 @@ in {
       "clippy"
     ])
     nodejs
+    uv                     # python package/project manager
 
     # CLI Web access
     curl
