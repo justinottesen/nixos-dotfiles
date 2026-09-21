@@ -3,3 +3,7 @@ WarningsAsErrors: "*"
 CheckOptions:
   - key: performance-unnecessary-value-param.AllowedTypes
     value: "std::stop_token"
+  - key: hicpp-special-member-functions.AllowImplicitlyDeletedCopyOrMove
+    value: true
+  - key: cppcoreguidelines-special-member-functions.AllowImplicitlyDeletedCopyOrMove
+    value: true
