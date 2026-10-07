@@ -82,7 +82,7 @@ in {
     tree-sitter
     ripgrep
 
-    vscode
+    unstable.vscode       # stable channel is pinned way back, take unstable
 
     # Language Servers
     bash-language-server

@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-25.11";
 
+    # Stable lags badly on some fast-moving GUI apps (e.g. vscode), pull those
+    # from unstable via the `unstable` overlay below.
+    nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
+
     # We get most of our packages from home-manager
     home-manager = {
       url = "github:nix-community/home-manager/release-25.11";
@@ -23,7 +27,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, claude-code, fenix, ... }:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, claude-code, fenix, ... }:
   let
     mkHost = hostName: nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
@@ -36,7 +40,17 @@
 	        else "dirty";
 
           # Set overlays for specific packages
-          nixpkgs.overlays = [ claude-code.overlays.default fenix.overlays.default ];
+          nixpkgs.overlays = [
+            claude-code.overlays.default
+            fenix.overlays.default
+            # Exposes `pkgs.unstable.<pkg>` for packages we want newer than stable
+            (final: prev: {
+              unstable = import nixpkgs-unstable {
+                inherit (prev.stdenv.hostPlatform) system;
+                inherit (prev) config;
+              };
+            })
+          ];
 	    })
 
         ./hosts/${hostName}/default.nix
