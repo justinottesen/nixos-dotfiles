@@ -66,6 +66,7 @@ in {
     ])
     nodejs
     uv                     # python package/project manager
+    go
 
     # CLI Web access
     curl
@@ -91,6 +92,7 @@ in {
     cmake-language-server
     pkgs.fenix.complete.rust-analyzer
     pyright
+    gopls
 
     # Web browsers
     google-chrome

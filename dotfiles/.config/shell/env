@@ -12,6 +12,9 @@ PATH=${PATH:-/usr/bin:/bin}
 # Add .local/bin to PATH
 path_prepend "$HOME/.local/bin"
 
+# Add go install target to PATH (GOPATH defaults to ~/go)
+path_prepend "$HOME/go/bin"
+
 # Source rust env
 [ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 
