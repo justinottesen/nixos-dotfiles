@@ -53,6 +53,7 @@ in {
     claude-code
     gh
     tmux
+    unstable.temporal-cli  # stable channel is pinned way back, take unstable
     valgrind
     (writeShellScriptBin "gcov" "exec ${gcc.cc}/bin/gcov \"$@\"")  # gcov (cc-wrapper doesn't expose it)
     lcov                   # lcov + genhtml for coverage reports
