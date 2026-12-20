@@ -40,6 +40,7 @@ in {
     gnutar
     starship
     unzip
+    gnupg
 
     # Development packages
     ccache
