@@ -39,6 +39,7 @@ in {
     gnumake
     gnutar
     starship
+    unzip
 
     # Development packages
     ccache
